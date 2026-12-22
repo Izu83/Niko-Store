@@ -49,6 +49,8 @@ const kept = {
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
 };
 const onWindows = /Windows/i.test(navigator.userAgent);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");     // people who asked for less motion get none
+const fill = (meter, share) => meter.style.setProperty("--at", share);
 
 /* ---------- Get ---------- */
 
@@ -58,6 +60,7 @@ function openSheet(id, href) {
   sheet.className = id;
   $("sheet-icon").src = app.icon;
   $("sheet-status").textContent = "";
+  $("sheet-meter").hidden = true;
   $("sheet-title").textContent = onWindows ? `${app.name} is downloading` : "This file is for Windows";
   $("sheet-lead").textContent = onWindows
     ? "When it finishes, do this:"
@@ -82,8 +85,17 @@ async function saveParts(id) {
   if (joining.has(id)) return;
   joining.add(id);
   const app = APPS[id], file = app.hosted.exe;
-  const tell = (title, status) => {
+  const meter = $("sheet-meter");
+  const tell = (title, status, percent) => {
     if (sheet.dataset.app !== id) return;
+    meter.hidden = percent === undefined;
+    sheet.classList.toggle("got", percent === 100 && !joining.has(id));
+    if (percent !== undefined) {
+      fill(meter, percent / 100);
+      meter.setAttribute("aria-valuenow", percent);
+      meter.dataset.percent = percent + "%";
+    }
+    if ($("sheet-title").textContent === title && $("sheet-status").textContent === status) return;
     $("sheet-title").textContent = title;
     $("sheet-status").textContent = status;
   };
@@ -98,7 +110,7 @@ async function saveParts(id) {
         chunks.push(step.value);
         got += step.value.length;
         const percent = Math.floor(got / file.size * 100);
-        if (percent !== shown) tell(`${app.name} is downloading`, `${shown = percent}% done. Keep this page open.`);
+        if (percent !== shown) tell(`${app.name} is downloading`, "Keep this page open.", shown = percent);
       }
     }
     const blob = new Blob(chunks, { type: "application/octet-stream" });
@@ -109,7 +121,9 @@ async function saveParts(id) {
     link.download = file.name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-    tell(`${app.name} is downloaded`, `Saved as ${file.name}.`);
+    joining.delete(id);
+    if (sheet.dataset.app === id) $("sheet-lead").textContent = "Now do this:";
+    tell(`${app.name} is downloaded`, `Saved as ${file.name}.`, 100);
   } catch {
     tell("The download stopped", "Check your internet connection, then press Download again.");
     if (sheet.dataset.app === id) $("sheet-again").textContent = "Download again";
@@ -192,22 +206,47 @@ const viewer = $("viewer");
 if (viewer) {
   const shots = all(".gallery button");
   let at = 0;
-  const show = n => {
+  const show = (n, from = 0) => {
     at = (n + shots.length) % shots.length;
     const img = shots[at].querySelector("img");
     $("viewer-img").src = img.src;
     $("viewer-img").alt = img.alt;
     $("viewer-text").textContent = img.alt;
+    if (from && !calm.matches) $("viewer-img").animate(
+      [{ opacity: 0, transform: `translateX(${from * 60}px)` }, { opacity: 1, transform: "none" }],
+      { duration: 350, easing: "cubic-bezier(.2, .8, .2, 1)" });
   };
-  shots.forEach((button, n) => button.addEventListener("click", () => { show(n); viewer.showModal(); }));
+  // The pressed screenshot grows into the big one.
+  const open = n => {
+    const small = shots[n].querySelector("img"), big = $("viewer-img");
+    if (!document.startViewTransition || calm.matches) { show(n); viewer.showModal(); return; }
+    small.style.viewTransitionName = "shot";
+    viewer.classList.add("grow");
+    const change = document.startViewTransition(async () => {
+      show(n);
+      await big.decode().catch(() => {});
+      small.style.viewTransitionName = "";
+      big.style.viewTransitionName = "shot";
+      viewer.showModal();
+    });
+    change.finished.catch(() => {}).then(() => { big.style.viewTransitionName = ""; viewer.classList.remove("grow"); });
+  };
+  shots.forEach((button, n) => button.addEventListener("click", () => open(n)));
   viewer.addEventListener("click", event => {
     const step = event.target.closest("[data-step]");
-    if (step) show(at + Number(step.dataset.step));
+    if (step) show(at + Number(step.dataset.step), Number(step.dataset.step));
     else if (event.target === viewer || event.target.closest("#viewer-close")) viewer.close();
   });
   viewer.addEventListener("keydown", event => {
-    if (event.key === "ArrowLeft") show(at - 1);
-    if (event.key === "ArrowRight") show(at + 1);
+    if (event.key === "ArrowLeft") show(at - 1, -1);
+    if (event.key === "ArrowRight") show(at + 1, 1);
+  });
+  let touch = null;      // swipe
+  viewer.addEventListener("touchstart", event => { touch = event.touches.length === 1 ? event.touches[0] : null; }, { passive: true });
+  viewer.addEventListener("touchend", event => {
+    if (!touch || visualViewport?.scale > 1) return;
+    const x = event.changedTouches[0].clientX - touch.clientX, y = event.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.5) show(at - Math.sign(x), -Math.sign(x));
   });
   viewer.addEventListener("close", () => { shots[at].focus({ preventScroll: true }); shots[at].scrollIntoView({ block: "nearest", inline: "nearest" }); });
 }
@@ -220,12 +259,57 @@ if (ticks.length) {
   const count = () => {
     const n = ticks.filter(t => t.checked).length;
     $("count").textContent = n === ticks.length ? "All done. Enjoy Lynx!" : `${n} of ${ticks.length} done`;
+    fill($("count-meter"), n / ticks.length);
   };
   for (const tick of ticks) {
     tick.checked = done.has(tick.id);
-    tick.addEventListener("change", () => { kept.set("lynx-steps", ticks.filter(t => t.checked).map(t => t.id)); count(); });
+    tick.addEventListener("change", () => { kept.set("lynx-steps", ticks.filter(t => t.checked).map(t => t.id)); count(); if (ticks.every(t => t.checked)) party(tick); });
   }
   count();
+}
+
+// A handful of paper bits when the last step is ticked.
+function party(from) {
+  if (calm.matches) return;
+  const box = from.getBoundingClientRect();
+  for (let n = 0; n < 36; n++) {
+    const bit = document.createElement("i");
+    bit.className = "bit";
+    bit.style.cssText = `left: ${box.x + box.width / 2}px; top: ${box.y + box.height / 2}px; background: ${["#5fe3ff", "#2c4fbd", "#fff", "#0b1c18"][n % 4]}`;
+    document.body.append(bit);
+    const angle = Math.PI * 2 * n / 36, far = 90 + Math.random() * 150, x = Math.cos(angle) * far, y = Math.sin(angle) * far - 90;
+    bit.animate([
+      { transform: "none", easing: "cubic-bezier(.1, .7, .3, 1)" },
+      { transform: `translate(${x}px, ${y}px) rotate(${x * 2}deg)`, opacity: 1, offset: .45, easing: "ease-in" },
+      { transform: `translate(${x * 1.15}px, ${y + 260}px) rotate(${x * 5}deg)`, opacity: 0 },
+    ], { duration: 1300 + Math.random() * 500 }).finished.catch(() => {}).then(() => bit.remove());
+  }
+}
+
+/* ---------- The cards on the front page ---------- */
+
+// The little picture on a card plays twice when it arrives, and keeps playing while the mouse is over the card.
+// When the mouse leaves, each part finishes its round, so nothing jumps.
+for (const door of all(".door")) {
+  // Kept from the start, because the browser stops listing an animation once it has finished.
+  let known = [];
+  const parts = () => known = known.length ? known : door.querySelector(".art").getAnimations({ subtree: true });
+  door.addEventListener("animationstart", parts);
+  door.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse") return;
+    for (const part of parts()) { part.effect.updateTiming({ iterations: Infinity }); part.play(); }
+  });
+  door.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || calm.matches) return;
+    const box = door.getBoundingClientRect();
+    door.style.setProperty("--ry", ((event.clientX - box.x) / box.width - .5) * 7 + "deg");
+    door.style.setProperty("--rx", (.5 - (event.clientY - box.y) / box.height) * 7 + "deg");
+  });
+  door.addEventListener("pointerleave", () => {
+    door.style.removeProperty("--rx");
+    door.style.removeProperty("--ry");
+    for (const part of parts()) part.effect.updateTiming({ iterations: (part.effect.getComputedTiming().currentIteration ?? 0) + 1 });
+  });
 }
 
 /* ---------- The app's icon travels from the shelf to its page ---------- */
@@ -256,8 +340,9 @@ if ("IntersectionObserver" in window) {
       seen.unobserve(entry.target);
     }
   }, { rootMargin: "0px 0px -6% 0px" });
-  for (const el of all(".about > *, .steps li, .guide > *, .fold > *")) {
+  for (const el of all(".about > *, .guide > :not(ol), .guide li, .fold > *")) {
     el.classList.add("rise");
     seen.observe(el);
   }
+  all(".door").forEach(el => seen.observe(el));
 }

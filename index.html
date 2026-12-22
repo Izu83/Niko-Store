@@ -10,19 +10,20 @@
 <meta name="theme-color" content="#0b0f13" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<script>addEventListener("pagereveal", e => { if (e.viewTransition) document.documentElement.classList.add("moved"); });</script>
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
-<link rel="stylesheet" href="style.css?v=d85745f4">
+<link rel="stylesheet" href="style.css?v=00a80edc">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="mark" href="./" translate="no"><img src="assets/favicon.svg" alt="" width="32" height="32">Niko Store</a>
+  <a class="mark" href="./" translate="no"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15"/><rect x="12" y="14" width="11" height="36" rx="5.5" fill="#5fe3ff"/><rect x="26.5" y="14" width="11" height="36" rx="5.5" fill="#6d93ff"/><rect x="41" y="14" width="11" height="36" rx="5.5" fill="#78b8a7"/></svg>Niko Store</a>
   <a class="me" href="https://github.com/Izu83" translate="no"><img src="assets/izu83.webp" alt="" width="120" height="120">Izu83<span class="sr"> on GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
 </header>
 
 <main id="main">
   <section class="hero" aria-labelledby="title">
-    <h1 id="title">Apps by Niko</h1>
+    <h1 id="title"><span>Apps</span> <span>by</span> <span>Niko</span></h1>
     <p>Pick one, press Get and follow the steps.</p>
   </section>
 
@@ -30,6 +31,7 @@
   <section class="shelf" aria-label="All apps">
     <article class="door jarvis" data-app="jarvis">
       <img class="icon" src="assets/jarvis-icon.webp" alt="" width="384" height="384">
+      <span class="art wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <h2><a href="jarvis.html" translate="no">Jarvis</a></h2>
       <p>A voice assistant that runs your PC</p>
       <div class="buy">
@@ -40,6 +42,7 @@
     </article>
     <article class="door widgeter" data-app="widgeter">
       <img class="icon" src="assets/widgeter-icon.webp" alt="" width="256" height="256">
+      <span class="art tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <h2><a href="widgeter.html" translate="no">Widgeter</a></h2>
       <p>32 glass widgets for your desktop</p>
       <div class="buy">
@@ -50,6 +53,7 @@
     </article>
     <article class="door lynx" data-app="lynx">
       <img class="icon" src="assets/lynx-icon.svg" alt="" width="256" height="256">
+      <span class="art chat" aria-hidden="true"><i></i><i></i></span>
       <h2><a href="lynx.html" translate="no">Lynx</a></h2>
       <p>A private messenger for two</p>
       <div class="buy">
@@ -87,8 +91,9 @@
 </footer>
 
 <dialog id="sheet" aria-labelledby="sheet-title">
-  <img class="icon" id="sheet-icon" src="assets/favicon.svg" alt="" width="84" height="84">
+  <div class="badge"><img class="icon" id="sheet-icon" src="assets/favicon.svg" alt="" width="84" height="84"></div>
   <h2 id="sheet-title" tabindex="-1"></h2>
+  <div class="meter" id="sheet-meter" role="progressbar" aria-label="Download" hidden><i></i></div>
   <p id="sheet-lead"></p>
   <ol id="sheet-steps"></ol>
   <div class="actions">
@@ -99,6 +104,6 @@
   <p id="sheet-status" role="status"></p>
 </dialog>
 
-<script src="store.js?v=b487b6f1"></script>
+<script src="store.js?v=cc07cdd9"></script>
 </body>
 </html>
