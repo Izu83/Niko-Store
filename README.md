@@ -30,7 +30,7 @@ The iPhone version is installed with Sideloadly. The steps are on `lynx.html`.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The front page: the apps, the comparison and the help |
+| `index.html` | The front page: the apps and the help |
 | `jarvis.html`, `widgeter.html`, `lynx.html` | One page for each app |
 | `style.css` | The look, with each app's colours at the top |
 | `store.js` | Downloads, install steps, screenshots and the iPhone checklist |
@@ -39,9 +39,8 @@ The iPhone version is installed with Sideloadly. The steps are on `lynx.html`.
 
 1. Put its icon and screenshots in `assets/`.
 2. Copy `widgeter.html`, rename it and change the words.
-3. In `index.html`, copy one `<article class="door">` and add a column to the comparison.
+3. In `index.html`, copy one `<article class="door">`.
 4. In `style.css`, add a line with its four colours next to the other apps.
 5. In `store.js`, add it to `APPS` with its install steps.
-6. Add it to the menu at the top of each page.
 
 The font is [Gabarito](https://github.com/naipefoundry/gabarito), under the SIL Open Font License.

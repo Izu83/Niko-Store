@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Niko Store: Jarvis, Widgeter and Lynx</title>
-<meta name="description" content="Download Jarvis, Widgeter and Lynx: apps made by Niko for Windows and iPhone.">
+<meta name="description" content="Download Jarvis, Widgeter and Lynx: apps made by Izu83 for Windows and iPhone.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e6ebee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f13" media="(prefers-color-scheme: dark)">
@@ -17,113 +17,73 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="mark" href="./" translate="no"><img src="assets/favicon.svg" alt="" width="32" height="32">Niko Store</a>
-  <nav aria-label="Main">
-    <a href="jarvis.html" translate="no">Jarvis</a>
-    <a href="widgeter.html" translate="no">Widgeter</a>
-    <a href="lynx.html" translate="no">Lynx</a>
-    <a href="./#help">Help</a>
-  </nav>
+  <a class="me" href="https://github.com/Izu83" translate="no"><img src="assets/izu83.webp" alt="" width="120" height="120">Izu83<span class="sr"> on GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
 </header>
 
 <main id="main">
   <section class="hero" aria-labelledby="title">
-    <h1 id="title">Get Niko’s apps</h1>
-    <div class="under">
-      <p>Three apps I made for myself. Pick one and make it yours.</p>
-      <fieldset class="switch">
-        <legend class="sr">Show downloads for</legend>
-        <label><input type="radio" name="on" value="windows" autocomplete="off" checked><span>Windows</span></label>
-        <label><input type="radio" name="on" value="iphone" autocomplete="off"><span>iPhone</span></label>
-      </fieldset>
-    </div>
+    <h1 id="title">Apps by Niko</h1>
+    <p>Pick one, press Get and follow the steps.</p>
   </section>
 
-  <!-- The shelf: one <article class="door"> per app -->
-  <section class="shelf" id="apps" aria-label="All apps">
+  <!-- One <article class="door"> per app -->
+  <section class="shelf" aria-label="All apps">
     <article class="door jarvis" data-app="jarvis">
-      <div class="top">
-        <img class="icon" src="assets/jarvis-icon.webp" alt="" width="384" height="384">
-        <h2><a href="jarvis.html" translate="no">Jarvis</a></h2>
-      </div>
-      <p>A voice assistant that runs your PC.</p>
-      <div class="buy" data-on="windows">
+      <img class="icon" src="assets/jarvis-icon.webp" alt="" width="384" height="384">
+      <h2><a href="jarvis.html" translate="no">Jarvis</a></h2>
+      <p>A voice assistant that runs your PC</p>
+      <div class="buy">
         <a class="btn" data-get="exe" href="https://github.com/Izu83/Jarvis/raw/main/docs/jarvis-setup.exe">Get<span class="sr"> Jarvis for Windows</span></a>
-        <span data-meta>Needs a Claude plan</span>
+        <a class="also" href="https://izu83.github.io/Jarvis/docs/">Open on iPhone</a>
       </div>
-      <div class="buy" data-on="iphone" hidden>
-        <a class="btn" href="https://izu83.github.io/Jarvis/docs/">Open<span class="sr"> the Jarvis web app</span></a>
-        <span>Works with Jarvis on your PC</span>
-      </div>
-      <img class="shot" src="assets/jarvis-humanoid.webp" alt="" width="640" height="1385">
+      <p class="meta" data-meta>Needs a Claude plan</p>
     </article>
     <article class="door widgeter" data-app="widgeter">
-      <div class="top">
-        <img class="icon" src="assets/widgeter-icon.webp" alt="" width="256" height="256">
-        <h2><a href="widgeter.html" translate="no">Widgeter</a></h2>
-      </div>
-      <p>32 glass widgets for your desktop.</p>
-      <div class="buy" data-on="windows">
+      <img class="icon" src="assets/widgeter-icon.webp" alt="" width="256" height="256">
+      <h2><a href="widgeter.html" translate="no">Widgeter</a></h2>
+      <p>32 glass widgets for your desktop</p>
+      <div class="buy">
         <a class="btn" data-get="exe" href="https://github.com/Izu83/Widgeter/releases/latest/download/Widgeter-Setup.exe">Get<span class="sr"> Widgeter for Windows</span></a>
-        <span data-meta>Free, 109&nbsp;MB</span>
+        
       </div>
-      <div class="buy" data-on="iphone" hidden>
-        <span class="btn off">Windows only</span>
-        <span>Made for the Windows desktop</span>
-      </div>
-      <img class="shot" src="assets/widgeter-desktop.webp" alt="" width="1920" height="1230">
+      <p class="meta" data-meta>Free, 109&nbsp;MB</p>
     </article>
     <article class="door lynx" data-app="lynx">
-      <div class="top">
-        <img class="icon" src="assets/lynx-icon.svg" alt="" width="256" height="256">
-        <h2><a href="lynx.html" translate="no">Lynx</a></h2>
-      </div>
-      <p>A private messenger for two.</p>
-      <div class="buy" data-on="windows">
+      <img class="icon" src="assets/lynx-icon.svg" alt="" width="256" height="256">
+      <h2><a href="lynx.html" translate="no">Lynx</a></h2>
+      <p>A private messenger for two</p>
+      <div class="buy">
         <a class="btn" data-get="exe" href="https://github.com/Izu83/Lynx/releases/latest">Get<span class="sr"> Lynx for Windows</span></a>
-        <span data-meta>Invite only</span>
+        <a class="also" href="lynx.html#iphone">Get on iPhone</a>
       </div>
-      <div class="buy" data-on="iphone" hidden>
-        <a class="btn" href="lynx.html#iphone">How to install<span class="sr"> Lynx on iPhone</span></a>
-        <span>You need a computer once a week</span>
-      </div>
-      <img class="shot" src="assets/lynx-list.webp" alt="" width="640" height="1385">
+      <p class="meta" data-meta>Invite only, 119&nbsp;MB</p>
     </article>
   </section>
 
-  <section class="compare" aria-labelledby="h-compare">
-    <h2 id="h-compare">Which one is for you?</h2>
-    <div class="scroll" tabindex="0" role="region" aria-labelledby="h-compare">
-    <table>
-      <thead><tr><td></td><th scope="col" translate="no">Jarvis</th><th scope="col" translate="no">Widgeter</th><th scope="col" translate="no">Lynx</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Good for</th><td>Controlling your PC by voice or from your phone</td><td>A desktop that shows time, weather, music and notes</td><td>Private chats that delete themselves</td></tr>
-        <tr><th scope="row">Windows</th><td>Windows 11</td><td>Windows 10 or 11</td><td>64-bit Windows</td></tr>
-        <tr><th scope="row">iPhone</th><td>Web app</td><td>No</td><td>Yes, with Sideloadly</td></tr>
-        <tr><th scope="row">You need</th><td>A Claude Pro or Max plan and a microphone</td><td>Nothing else</td><td>An invited email</td></tr>
-        <tr><th scope="row">Updates</th><td>Run the installer again</td><td>By itself</td><td>Install the new version over the old one</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </section>
-
-  <section class="help" id="help" aria-labelledby="h-help">
-    <h2 id="h-help">Help with installing</h2>
-    <div class="answers">
-      <h3>Windows says it protected my PC</h3>
-      <p>That warning appears because the apps aren’t code-signed. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this for files you got from this store or from my GitHub.</p>
-      <h3>Why isn’t Lynx in Apple’s App Store?</h3>
-      <p>You install it yourself with a free tool called Sideloadly. <a href="lynx.html#iphone">The guide</a> takes you through it.</p>
-      <h3>How do I remove an app?</h3>
+  <section class="fold" id="help" aria-labelledby="h-help">
+    <h2 id="h-help">Need help?</h2>
+    <details>
+      <summary>Windows says it protected my PC</summary>
+      <p>The apps aren’t code-signed, so Windows warns you. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this for files you got from this store or from my GitHub.</p>
+    </details>
+    <details>
+      <summary>How do I update an app?</summary>
+      <p>Widgeter updates itself. For Jarvis and Lynx, get the installer here again and run it.</p>
+    </details>
+    <details>
+      <summary>How do I remove an app?</summary>
       <p>For Widgeter and Lynx, open <b>Settings</b>, <b>Apps</b>, <b>Installed apps</b>, find the app and choose <b>Uninstall</b>.</p>
-      <h3>Something is broken</h3>
+    </details>
+    <details>
+      <summary>Something is broken</summary>
       <p>Tell me on GitHub: <a href="https://github.com/Izu83/Jarvis/issues" translate="no">Jarvis</a>, <a href="https://github.com/Izu83/Widgeter/issues" translate="no">Widgeter</a> or <a href="https://github.com/Izu83/Lynx/issues" translate="no">Lynx</a>.</p>
-    </div>
+    </details>
   </section>
 </main>
 
 <footer>
-  <p class="big" aria-hidden="true">Niko Store</p>
-  <p><span>Made by Niko</span> <a href="https://github.com/Izu83">github.com/Izu83</a></p>
+  <p>© 2026 <a href="https://github.com/Izu83" translate="no">Izu83</a></p>
+  <p><a href="https://github.com/Izu83?tab=repositories">All my projects on GitHub</a></p>
 </footer>
 
 <dialog id="sheet" aria-labelledby="sheet-title">

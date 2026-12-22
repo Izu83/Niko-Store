@@ -49,29 +49,6 @@ const kept = {
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
 };
 const onWindows = /Windows/i.test(navigator.userAgent);
-const onIphone = /iPhone|iPod/i.test(navigator.userAgent);
-
-const here = location.pathname.split("/").pop().replace(/\.html$/, "");
-document.querySelector(`.bar nav a[href="${here}.html"]`)?.setAttribute("aria-current", "page");
-
-/* ---------- Windows or iPhone ---------- */
-
-function showFor(platform) {
-  for (const box of all("[data-on]")) box.hidden = box.dataset.on !== platform;
-}
-const choices = all(".switch input");
-if (choices.length) {
-  const asked = new URLSearchParams(location.search).get("on");
-  const start = ["windows", "iphone"].includes(asked) ? asked : onIphone ? "iphone" : "windows";
-  for (const input of choices) {
-    input.checked = input.value === start;
-    input.addEventListener("change", () => {
-      showFor(input.value);
-      history.replaceState(null, "", "?on=" + input.value + location.hash);
-    });
-  }
-  showFor(start);
-}
 
 /* ---------- Get ---------- */
 
@@ -242,8 +219,7 @@ if (ticks.length) {
   const done = new Set(kept.get("lynx-steps") || []);
   const count = () => {
     const n = ticks.filter(t => t.checked).length;
-    $("bar").value = n;
-    $("count").textContent = n === ticks.length ? "All done. Enjoy Lynx!" : `${n} of ${ticks.length} steps done`;
+    $("count").textContent = n === ticks.length ? "All done. Enjoy Lynx!" : `${n} of ${ticks.length} done`;
   };
   for (const tick of ticks) {
     tick.checked = done.has(tick.id);
@@ -257,7 +233,7 @@ if (ticks.length) {
 // style.css names the big icon on an app's page. Here the small one that was pressed gets the same name as you leave.
 const appOf = url => /(\w+)\.html/.exec(url || "")?.[1];
 addEventListener("pageswap", event => {
-  const small = document.querySelector(`.door.${appOf(event.activation?.entry?.url)} .icon, .next.${appOf(event.activation?.entry?.url)} .icon`);
+  const small = document.querySelector(`.door.${appOf(event.activation?.entry?.url)} .icon`);
   if (!event.viewTransition || !small) return;
   document.querySelector(".title .icon")?.style.setProperty("view-transition-name", "none");
   small.style.viewTransitionName = "app-icon";
@@ -280,7 +256,7 @@ if ("IntersectionObserver" in window) {
       seen.unobserve(entry.target);
     }
   }, { rootMargin: "0px 0px -6% 0px" });
-  for (const el of all(".compare h2, .scroll, .intro > *, .feats > div, .files > h2, .files dl > div, .steps li, .weekly, .help h2, .answers > *, .more > *")) {
+  for (const el of all(".about > *, .steps li, .guide > *, .fold > *")) {
     el.classList.add("rise");
     seen.observe(el);
   }
