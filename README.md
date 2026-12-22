@@ -20,7 +20,7 @@ Versions, sizes and links for Widgeter and Lynx are read from GitHub, so a new r
 
 ## Release Lynx
 
-1. Open [a new release in the Lynx repository](https://github.com/Izu83/Lynx/releases/new?tag=v1.12.1&title=Lynx%201.12.1).
+1. Open [a new release in the Lynx repository](https://github.com/Izu83/Lynx/releases/new?tag=v1.12.2&title=Lynx%201.12.2).
 2. Drop in the Windows installer (its name must end in `Setup.exe`) and the iPhone file (`.ipa`).
 3. Press **Publish release**. "Coming soon" turns into the downloads.
 
