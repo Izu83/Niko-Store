@@ -2,7 +2,7 @@
 
 :root {
   color-scheme: light dark;
-  --ground: #eef1f3; --step: #fff; --ink: #0c1116; --soft: #4d5962; --white: #fff; --tile: #0c1116;
+  --ground: #eef1f3; --step: #fff; --ink: #0c1116; --soft: #4d5962; --white: #fff;
   --m: max(20px, (100vw - 1160px) / 2);   /* the one outer margin: the page is never wider than 1160px */
   --r: 32px;
   --out: cubic-bezier(.2, .8, .2, 1);
@@ -13,7 +13,7 @@
 .widgeter { --field: #2c4fbd; --on: #fff;    --btn: #fff;    --on-btn: #1c3688; }
 .lynx     { --field: #78b8a7; --on: #08130f; --btn: #0b1c18; --on-btn: #b9e4d8; }
 @media (prefers-color-scheme: dark) {
-  :root { --ground: #0b0f13; --step: #171e25; --ink: #eef3f6; --soft: #a4b0b9; --white: #0b0f13; --tile: #26323c; }
+  :root { --ground: #0b0f13; --step: #171e25; --ink: #eef3f6; --soft: #a4b0b9; --white: #0b0f13; }
   .jarvis { --field: #0a2536; }
 }
 
@@ -79,15 +79,16 @@ h3 { font-size: 22px; font-weight: 600; line-height: 1.2; }
 .me:hover { transform: scale(1.04); }
 .me:focus-visible { border-radius: 99px; }
 .logo { width: 32px; }
-.logo rect:first-child { fill: var(--tile); }
-.logo rect + rect { transform-box: fill-box; transform-origin: center; animation: beat .5s ease-in-out .5s 2; }
-.logo rect:nth-child(3) { animation-delay: .6s; }
-.logo rect:nth-child(4) { animation-delay: .7s; }
-.mark:hover rect + rect { animation-name: beat-again; animation-delay: 0s; }
-.mark:hover rect:nth-child(3) { animation-delay: .1s; }
-.mark:hover rect:nth-child(4) { animation-delay: .2s; }
-@keyframes beat { 50% { transform: scaleY(.45); } }
-@keyframes beat-again { 50% { transform: scaleY(.45); } }
+/* the N writes itself: up, across, up. One stroke for each app. */
+.logo path { stroke-dasharray: 1 2; animation: write .35s ease-out .15s backwards; }
+.logo path:nth-of-type(3) { animation-delay: .45s; }
+.logo path:nth-of-type(2) { animation-delay: .75s; }
+.mark:hover path { animation-name: write-again; animation-delay: 0s; }
+.mark:hover path:nth-of-type(3) { animation-delay: .25s; }
+.mark:hover path:nth-of-type(2) { animation-delay: .5s; }
+.moved .mark:not(:hover) path { animation: none; }
+@keyframes write { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
+@keyframes write-again { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
 .me img { width: 38px; border-radius: 50%; transition: rotate .4s var(--spring), scale .4s var(--spring); }
 .me:hover img { rotate: -10deg; scale: 1.12; }
 .me svg { width: 22px; fill: currentColor; }
