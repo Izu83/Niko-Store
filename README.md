@@ -45,6 +45,10 @@ The iPhone version is installed with Sideloadly. The steps are on `lynx.html`.
 
 The font is [Gabarito](https://github.com/naipefoundry/gabarito), under the SIL Open Font License.
 
+## After changing `style.css` or `store.js`
+
+Change the text after `?v=` where the four `.html` files load that file, to anything new. Browsers keep old copies for a while, and a new `?v=` makes them fetch the new file straight away.
+
 ## Licence
 
 © 2026 Izu83. All rights reserved. See [LICENSE](LICENSE), which also lists the parts that have their own licence.
