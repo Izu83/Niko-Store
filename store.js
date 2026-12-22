@@ -1,7 +1,7 @@
 "use strict";
 
-// One entry per app. `file` is the installer's name on the repo's latest GitHub release:
-// the store reads its version and size from there, and turns the button on when it appears.
+// One entry per app. With `repo`, the version, size and download links come from its latest GitHub release:
+// any .exe whose name ends in `exe`, and any .ipa. Until there is a release, the buttons say "Coming soon".
 const APPS = {
   jarvis: {
     name: "Jarvis", icon: "assets/jarvis-icon.webp",
@@ -13,8 +13,7 @@ const APPS = {
     ],
   },
   widgeter: {
-    name: "Widgeter", icon: "assets/widgeter-icon.webp",
-    repo: "Izu83/Widgeter", file: "Widgeter-Setup.exe", note: "Free",
+    name: "Widgeter", icon: "assets/widgeter-icon.webp", repo: "Izu83/Widgeter", exe: "Setup.exe", note: "Free",
     steps: [
       ["Open Widgeter-Setup.exe", "It’s in your Downloads folder."],
       ["If Windows stops it", "Choose More info, then Run anyway. The installer isn’t signed."],
@@ -23,31 +22,59 @@ const APPS = {
     ],
   },
   lynx: {
-    name: "Lynx", icon: "assets/lynx-icon.svg",
-    repo: "Izu83/Lynx", file: "Lynx-Setup.exe", note: "Invite only",
+    name: "Lynx", icon: "assets/lynx-icon.svg", repo: "Izu83/Lynx", exe: "Setup.exe", note: "Invite only",
     steps: [
       ["Open Lynx-Setup.exe", "It’s in your Downloads folder."],
       ["If Windows stops it", "Choose More info, then Run anyway. The installer isn’t signed."],
-      ["Create your account", "Use the email that was invited, and a password you won’t forget."],
+      ["Create your account", "Use your invited email and a password you won’t forget. Nobody can reset it."],
+      ["Add a friend", "One of you shows a QR code and the other scans it."],
     ],
   },
 };
 
 const $ = id => document.getElementById(id);
-const sheet = $("sheet");
+const all = selector => [...document.querySelectorAll(selector)];
+const kept = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
+};
 const onWindows = /Windows/i.test(navigator.userAgent);
+const onIphone = /iPhone|iPod/i.test(navigator.userAgent);
+
+const here = location.pathname.split("/").pop().replace(/\.html$/, "");
+document.querySelector(`.bar nav a[href="${here}.html"]`)?.setAttribute("aria-current", "page");
+
+/* ---------- Windows or iPhone ---------- */
+
+function showFor(platform) {
+  for (const box of all("[data-on]")) box.hidden = box.dataset.on !== platform;
+}
+const choices = all(".switch input");
+if (choices.length) {
+  const asked = new URLSearchParams(location.search).get("on");
+  const start = ["windows", "iphone"].includes(asked) ? asked : onIphone ? "iphone" : "windows";
+  for (const input of choices) {
+    input.checked = input.value === start;
+    input.addEventListener("change", () => {
+      showFor(input.value);
+      history.replaceState(null, "", "?on=" + input.value + location.hash);
+    });
+  }
+  showFor(start);
+}
 
 /* ---------- Get ---------- */
 
+const sheet = $("sheet");
 function openSheet(id, href) {
   const app = APPS[id];
   sheet.className = id;
   $("sheet-icon").src = app.icon;
   $("sheet-status").textContent = "";
-  $("sheet-title").textContent = onWindows ? `${app.name} is downloading` : `${app.name} runs on Windows`;
+  $("sheet-title").textContent = onWindows ? `${app.name} is downloading` : "This file is for Windows";
   $("sheet-lead").textContent = onWindows
     ? "When it finishes, do this:"
-    : "Open this store on your Windows PC to install it. You can send yourself the link.";
+    : `Open this page on your Windows PC to install ${app.name}. You can send yourself the link.`;
   $("sheet-steps").replaceChildren(...(onWindows ? app.steps : []).map(([title, text]) => {
     const li = document.createElement("li"), b = document.createElement("b");
     b.textContent = title;
@@ -61,55 +88,117 @@ function openSheet(id, href) {
   sheet.showModal();
   $("sheet-title").focus();
 }
-
 document.addEventListener("click", event => {
-  const link = event.target.closest("[data-get], [data-file='Widgeter-Setup.exe']");
-  if (!link || link.hasAttribute("aria-disabled")) return;
+  const link = event.target.closest('[data-get="exe"]');
+  // A link to a release page, not to a file, is just a link.
+  if (!link || !/\.exe$/i.test(link.href)) return;
   if (!onWindows) event.preventDefault();     // an .exe is no use on a phone or a Mac
   openSheet(link.closest("[data-app]").dataset.app, link.href);
 });
-
 $("sheet-close").addEventListener("click", () => sheet.close());
 sheet.addEventListener("click", event => { if (event.target === sheet) sheet.close(); });
 $("sheet-copy").addEventListener("click", async () => {
-  const url = location.href.split("#")[0] + "#" + sheet.dataset.app;
+  const url = new URL(sheet.dataset.app + ".html", location.href).href;
   try { await navigator.clipboard.writeText(url); $("sheet-status").textContent = "Link copied"; }
   catch { $("sheet-status").textContent = url; }
 });
 
-/* ---------- Live version and size from GitHub ---------- */
+/* ---------- Version, size and files from GitHub ---------- */
 
+// Resolves to the release, to null when nothing is released yet, and rejects when GitHub can't be asked.
 async function latest(repo) {
-  const key = "release:" + repo;
-  try {
-    const kept = JSON.parse(sessionStorage.getItem(key));
-    if (kept && Date.now() - kept.at < 10 * 60 * 1000) return kept.release;
-  } catch {}
+  const key = "release:" + repo, old = kept.get(key);
+  if (old && Date.now() - old.at < 10 * 60 * 1000) return old.release;
   const reply = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
-  if (!reply.ok) return null;                 // 404: nothing released yet
+  if (reply.status === 404) return null;      // not kept, so a first release shows up at once
+  if (!reply.ok) throw Error(reply.status);
   const { tag_name, assets } = await reply.json();
-  const release = { tag: tag_name, files: assets.map(a => ({ name: a.name, size: a.size, url: a.browser_download_url })) };
-  try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), release })); } catch {}
+  const release = { version: tag_name.replace(/^v/, ""), files: assets.map(a => ({ name: a.name, size: a.size, url: a.browser_download_url })) };
+  kept.set(key, { at: Date.now(), release });
   return release;
 }
+const megabytes = bytes => Math.round(bytes / 1024 / 1024) + "\u00a0MB";
 
 for (const [id, app] of Object.entries(APPS)) {
-  if (!app.repo) continue;
+  const scope = `[data-app="${id}"] `;
+  if (!app.repo || !document.querySelector(scope)) continue;
   latest(app.repo).then(release => {
-    const file = release?.files.find(f => f.name === app.file);
-    if (!file) return;
-    const size = Math.round(file.size / 1024 / 1024) + " MB";
-    for (const meta of document.querySelectorAll(`[data-app="${id}"] [data-meta]`)) {
-      meta.textContent = `${app.note}, ${size}, version ${release.tag.replace(/^v/, "")}`;
+    const files = {
+      exe: release?.files.find(f => f.name.endsWith(app.exe)),
+      ipa: release?.files.find(f => /\.ipa$/i.test(f.name)),
+    };
+    for (const link of all(scope + "[data-get]")) {
+      const file = files[link.dataset.get];
+      if (file) { link.href = file.url; continue; }
+      link.removeAttribute("href");
+      link.setAttribute("role", "link");
+      link.setAttribute("aria-disabled", "true");
+      link.textContent = "Coming soon";
     }
-    for (const link of document.querySelectorAll(`[data-app="${id}"] [data-get][aria-disabled]`)) {
-      link.href = file.url;
-      link.removeAttribute("aria-disabled");
-      link.removeAttribute("role");
-      link.textContent = `Get ${app.name}`;
-    }
-  }).catch(() => {});                         // offline or rate-limited: the page already says enough
+    if (!files.exe) return;
+    for (const el of all(scope + "[data-meta]")) el.textContent = `${app.note}, ${megabytes(files.exe.size)}`;
+    for (const el of all(scope + "[data-version]")) el.textContent = release.version;
+    for (const el of all(scope + "[data-size]")) el.textContent = megabytes(files.exe.size);
+  }).catch(() => {});                         // offline or rate-limited: the links still lead to GitHub
 }
+
+/* ---------- Screenshots ---------- */
+
+const viewer = $("viewer");
+if (viewer) {
+  const shots = all(".gallery button");
+  let at = 0;
+  const show = n => {
+    at = (n + shots.length) % shots.length;
+    const img = shots[at].querySelector("img");
+    $("viewer-img").src = img.src;
+    $("viewer-img").alt = img.alt;
+    $("viewer-text").textContent = img.alt;
+  };
+  shots.forEach((button, n) => button.addEventListener("click", () => { show(n); viewer.showModal(); }));
+  viewer.addEventListener("click", event => {
+    const step = event.target.closest("[data-step]");
+    if (step) show(at + Number(step.dataset.step));
+    else if (event.target === viewer || event.target.closest("#viewer-close")) viewer.close();
+  });
+  viewer.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") show(at - 1);
+    if (event.key === "ArrowRight") show(at + 1);
+  });
+  viewer.addEventListener("close", () => { shots[at].focus({ preventScroll: true }); shots[at].scrollIntoView({ block: "nearest", inline: "nearest" }); });
+}
+
+/* ---------- The iPhone guide remembers where you were ---------- */
+
+const ticks = all("[data-step-done]");
+if (ticks.length) {
+  const done = new Set(kept.get("lynx-steps") || []);
+  const count = () => {
+    const n = ticks.filter(t => t.checked).length;
+    $("bar").value = n;
+    $("count").textContent = n === ticks.length ? "All done. Enjoy Lynx!" : `${n} of ${ticks.length} steps done`;
+  };
+  for (const tick of ticks) {
+    tick.checked = done.has(tick.id);
+    tick.addEventListener("change", () => { kept.set("lynx-steps", ticks.filter(t => t.checked).map(t => t.id)); count(); });
+  }
+  count();
+}
+
+/* ---------- The app's icon travels from the shelf to its page ---------- */
+
+// style.css names the big icon on an app's page. Here the small one that was pressed gets the same name as you leave.
+const appOf = url => /(\w+)\.html/.exec(url || "")?.[1];
+addEventListener("pageswap", event => {
+  const small = document.querySelector(`.door.${appOf(event.activation?.entry?.url)} .icon, .next.${appOf(event.activation?.entry?.url)} .icon`);
+  if (!event.viewTransition || !small) return;
+  document.querySelector(".title .icon")?.style.setProperty("view-transition-name", "none");
+  small.style.viewTransitionName = "app-icon";
+  event.viewTransition.finished.catch(() => {}).then(() => {      // the page may come back from the browser's cache
+    small.style.viewTransitionName = "";
+    document.querySelector(".title .icon")?.style.removeProperty("view-transition-name");
+  });
+});
 
 /* ---------- Parts arriving on scroll ---------- */
 
@@ -123,9 +212,9 @@ if ("IntersectionObserver" in window) {
       entry.target.classList.add("in");
       seen.unobserve(entry.target);
     }
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".intro > *, .wide, .phones img, .says > *, .files > h3, .files dl > div, .files .links, .face, .words > *, .help h2, .answers > *").forEach(el => {
+  }, { rootMargin: "0px 0px -6% 0px" });
+  for (const el of all(".compare h2, .scroll, .intro > *, .feats > div, .files > h2, .files dl > div, .steps li, .weekly, .help h2, .answers > *, .more > *")) {
     el.classList.add("rise");
     seen.observe(el);
-  });
+  }
 }

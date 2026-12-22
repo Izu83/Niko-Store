@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lynx on Niko Store</title>
+<meta name="description" content="Download Lynx, a private messenger for Windows and iPhone, and learn how to install it with Sideloadly.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e6ebee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="./" translate="no"><img src="assets/favicon.svg" alt="" width="32" height="32">Niko Store</a>
+  <nav aria-label="Main">
+    <a href="jarvis.html" translate="no">Jarvis</a>
+    <a href="widgeter.html" translate="no">Widgeter</a>
+    <a href="lynx.html" translate="no">Lynx</a>
+    <a href="./#help">Help</a>
+  </nav>
+</header>
+
+<main id="main" data-app="lynx">
+  <section class="field lynx app" aria-labelledby="title">
+    <div class="title">
+      <img class="icon" src="assets/lynx-icon.svg" alt="" width="256" height="256">
+      <div>
+        <h1 id="title" translate="no">Lynx</h1>
+        <p>A private messenger for two.</p>
+        <div class="buy">
+          <a class="btn" data-get="exe" href="https://github.com/Izu83/Lynx/releases/latest">Get for Windows</a>
+          <a class="btn second" href="#iphone">Install on iPhone</a>
+        </div>
+      </div>
+    </div>
+    <dl class="facts"><div><dt>Works on</dt><dd>64-bit Windows, and iOS&nbsp;16 or later</dd></div><div><dt>Version</dt><dd data-version>1.12.1</dd></div><div><dt>Size</dt><dd>119&nbsp;MB on Windows, 4&nbsp;MB on iPhone</dd></div><div><dt>Accounts</dt><dd>Invite only</dd></div></dl>
+    <ul class="gallery" aria-label="Screenshots" tabindex="0">
+      <li><button type="button" aria-label="Enlarge: A Lynx chat on Windows"><img src="assets/lynx-desktop.webp" alt="A Lynx chat on Windows" width="1920" height="1200"></button></li>
+      <li><button type="button" aria-label="Enlarge: A Lynx chat on iPhone"><img src="assets/lynx-chat.webp" alt="A Lynx chat on iPhone" width="640" height="1385"></button></li>
+      <li><button type="button" aria-label="Enlarge: The list of chats on iPhone"><img src="assets/lynx-list.webp" alt="The list of chats on iPhone" width="640" height="1385"></button></li>
+    </ul>
+  </section>
+
+  <section class="about" aria-labelledby="h-about">
+    <div class="intro">
+      <h2 id="h-about">Just you and one friend</h2>
+      <div><p>Lynx encrypts every chat from end to end. Your device finds your friend’s through the Tor network, and nobody runs a server in the middle.</p><p class="links"><a href="#iphone">iPhone guide</a></p></div>
+    </div>
+    <dl class="feats">
+      <div><dt>Messages delete themselves</dt><dd>They go 24 hours after they’re read, unless the sender saves them.</dd></div>
+      <div><dt>More than text</dt><dd>Send voice messages, pictures and files.</dd></div>
+      <div><dt>Friends only</dt><dd>You add someone by scanning their QR code. Nobody else can write to you.</dd></div>
+      <div><dt>Messages wait their turn</dt><dd>They wait on your device, or in a verified friend’s encrypted mailbox, until you’re both online.</dd></div>
+      <div><dt>One account, all your devices</dt><dd>Link your phone and PC to see the same chats on both.</dd></div>
+      <div><dt>Opens with your face</dt><dd>Turn on Face ID or Windows Hello, or keep using your password.</dd></div>
+    </dl>
+  </section>
+
+  <section class="field lynx guide" id="iphone" aria-labelledby="h-iphone">
+    <div class="side">
+      <h2 id="h-iphone">Put Lynx on your iPhone</h2>
+      <p>You need an iPhone with iOS&nbsp;16 or later, a cable, and a Windows PC or Mac. Tick each step as you go. Your ticks are saved on this device.</p>
+      <a class="btn" data-get="ipa" href="https://github.com/Izu83/Lynx/releases/latest">Get the iPhone file</a>
+      <p class="count" id="count" role="status">0 of 7 steps done</p>
+      <progress id="bar" max="7" value="0" aria-label="Steps done"></progress>
+    </div>
+    <div class="steps">
+      <h3>On your computer</h3>
+      <ol>
+        <li><input type="checkbox" id="s1" data-step-done autocomplete="off"><div><label for="s1">Install Sideloadly</label><p>Get it from <a href="https://sideloadly.io">sideloadly.io</a>. On Windows, also install iTunes and iCloud from Apple’s website. The Microsoft Store versions don’t work with it.</p></div></li>
+        <li><input type="checkbox" id="s2" data-step-done autocomplete="off"><div><label for="s2">Download the iPhone file</label><p>Press <b>Get the iPhone file</b> on this page. Its name ends in <b>.ipa</b>. You don’t open it yourself.</p></div></li>
+        <li><input type="checkbox" id="s3" data-step-done autocomplete="off"><div><label for="s3">Connect your iPhone</label><p>Plug it in with a cable and unlock it. If it asks, tap <b>Trust</b> and enter your passcode.</p></div></li>
+        <li><input type="checkbox" id="s4" data-step-done autocomplete="off"><div><label for="s4">Send Lynx to your iPhone</label><p>Open Sideloadly and drag the .ipa file into it. Type your Apple&nbsp;ID, press <b>Start</b> and sign in when it asks. Apple needs this to sign the app for your phone. You can use a second Apple&nbsp;ID if you prefer.</p></div></li>
+      </ol>
+      <h3>On your iPhone</h3>
+      <ol start="5">
+        <li><input type="checkbox" id="s5" data-step-done autocomplete="off"><div><label for="s5">Trust your Apple&nbsp;ID</label><p>Open <b>Settings</b>, <b>General</b>, <b>VPN &amp; Device Management</b>. Tap your Apple&nbsp;ID, then <b>Trust</b>.</p></div></li>
+        <li><input type="checkbox" id="s6" data-step-done autocomplete="off"><div><label for="s6">Turn on Developer Mode</label><p>Open <b>Settings</b>, <b>Privacy &amp; Security</b>, <b>Developer Mode</b>. Turn it on, restart, and confirm. The option appears once Lynx is on the phone.</p></div></li>
+        <li><input type="checkbox" id="s7" data-step-done autocomplete="off"><div><label for="s7">Open Lynx</label><p>Create an account with your invited email. If you already use Lynx on a PC, choose <b>Use my account from another device</b>.</p></div></li>
+      </ol>
+      <div class="weekly">
+        <h3>Once a week</h3>
+        <p>With a free Apple&nbsp;ID, Lynx stops opening after 7 days. Repeat <b>Send Lynx to your iPhone</b> with the same Apple&nbsp;ID and your chats stay. Don’t delete the app first, because that erases them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="help" aria-labelledby="h-know">
+    <h2 id="h-know">Before you use it</h2>
+    <div class="answers">
+      <h3>You need an invitation</h3>
+      <p>Only invited emails can create an account.</p>
+      <h3>Remember your password</h3>
+      <p>Nobody can reset it. If you forget it, the account and its chats are gone.</p>
+      <h3>Know its limits</h3>
+      <p>No independent expert has checked Lynx. Don’t rely on it where a leak could put someone in danger.</p>
+    </div>
+  </section>
+
+  <section class="more" aria-labelledby="h-more">
+    <h2 id="h-more">More from Niko</h2>
+    <a class="next jarvis" href="jarvis.html"><img class="icon" src="assets/jarvis-icon.webp" alt="" width="384" height="384" loading="lazy"><span><b translate="no">Jarvis</b>A voice assistant that runs your PC</span></a>
+    <a class="next widgeter" href="widgeter.html"><img class="icon" src="assets/widgeter-icon.webp" alt="" width="256" height="256" loading="lazy"><span><b translate="no">Widgeter</b>32 glass widgets for your desktop</span></a>
+  </section>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">Niko Store</p>
+  <p><span>Made by Niko</span> <a href="https://github.com/Izu83">github.com/Izu83</a></p>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <img class="icon" id="sheet-icon" src="assets/favicon.svg" alt="" width="84" height="84">
+  <h2 id="sheet-title" tabindex="-1"></h2>
+  <p id="sheet-lead"></p>
+  <ol id="sheet-steps"></ol>
+  <div class="actions">
+    <button class="btn" id="sheet-copy" type="button">Copy link</button>
+    <button class="btn" id="sheet-close" type="button">Done</button>
+    <a id="sheet-again">Download again</a>
+  </div>
+  <p id="sheet-status" role="status"></p>
+</dialog>
+
+<dialog id="viewer" aria-label="Screenshots">
+  <img id="viewer-img" alt="">
+  <div class="viewer-bar">
+    <button type="button" class="round" data-step="-1" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <p id="viewer-text" aria-live="polite"></p>
+    <button type="button" class="round" data-step="1" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button type="button" class="round" id="viewer-close" aria-label="Close screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</dialog>
+
+<script src="store.js"></script>
+</body>
+</html>

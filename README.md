@@ -14,17 +14,34 @@ In this repository on GitHub, open **Settings → Pages**, choose **Deploy from 
 | --- | --- |
 | Jarvis | `docs/jarvis-setup.exe` in the [Jarvis](https://github.com/Izu83/Jarvis) repository |
 | Widgeter | The latest [Widgeter release](https://github.com/Izu83/Widgeter/releases) |
-| Lynx | The latest release of the [Lynx](https://github.com/Izu83/Lynx) repository |
+| Lynx | The latest [Lynx release](https://github.com/Izu83/Lynx/releases) |
 
-Versions and sizes for Widgeter and Lynx are read from GitHub, so a new release shows up by itself.
+Versions, sizes and links for Widgeter and Lynx are read from GitHub, so a new release shows up by itself.
 
-**Releasing Lynx:** publish a release in `Izu83/Lynx` with a file named exactly `Lynx-Setup.exe`. The "Not out yet" button turns into "Get Lynx".
+## Release Lynx
+
+1. Open [a new release in the Lynx repository](https://github.com/Izu83/Lynx/releases/new?tag=v1.12.1&title=Lynx%201.12.1).
+2. Drop in the Windows installer (its name must end in `Setup.exe`) and the iPhone file (`.ipa`).
+3. Press **Publish release**. "Coming soon" turns into the downloads.
+
+The iPhone version is installed with Sideloadly. The steps are on `lynx.html`.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The front page: the apps, the comparison and the help |
+| `jarvis.html`, `widgeter.html`, `lynx.html` | One page for each app |
+| `style.css` | The look, with each app's colours at the top |
+| `store.js` | Downloads, install steps, screenshots and the iPhone checklist |
 
 ## Add an app
 
-1. Put its icon in `assets/`.
-2. In `index.html`, copy one `<article class="door">` and one `<section class="field">`, and change the words.
-3. In `style.css`, add a line with its four colours next to the other apps.
-4. In `store.js`, add it to `APPS` with its install steps.
+1. Put its icon and screenshots in `assets/`.
+2. Copy `widgeter.html`, rename it and change the words.
+3. In `index.html`, copy one `<article class="door">` and add a column to the comparison.
+4. In `style.css`, add a line with its four colours next to the other apps.
+5. In `store.js`, add it to `APPS` with its install steps.
+6. Add it to the menu at the top of each page.
 
 The font is [Gabarito](https://github.com/naipefoundry/gabarito), under the SIL Open Font License.

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jarvis on Niko Store</title>
+<meta name="description" content="Download Jarvis, a voice assistant that runs your Windows PC.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e6ebee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="./" translate="no"><img src="assets/favicon.svg" alt="" width="32" height="32">Niko Store</a>
+  <nav aria-label="Main">
+    <a href="jarvis.html" translate="no">Jarvis</a>
+    <a href="widgeter.html" translate="no">Widgeter</a>
+    <a href="lynx.html" translate="no">Lynx</a>
+    <a href="./#help">Help</a>
+  </nav>
+</header>
+
+<main id="main" data-app="jarvis">
+  <section class="field jarvis app" aria-labelledby="title">
+    <div class="title">
+      <img class="icon" src="assets/jarvis-icon.webp" alt="" width="384" height="384">
+      <div>
+        <h1 id="title" translate="no">Jarvis</h1>
+        <p>A voice assistant that runs your PC.</p>
+        <div class="buy">
+          <a class="btn" data-get="exe" href="https://github.com/Izu83/Jarvis/raw/main/docs/jarvis-setup.exe">Get for Windows</a>
+          <a class="btn second" href="https://izu83.github.io/Jarvis/docs/">Open on iPhone</a>
+        </div>
+      </div>
+    </div>
+    <dl class="facts"><div><dt>Works on</dt><dd>Windows 11, and iPhone as a web app</dd></div><div><dt>Needs</dt><dd>Claude Pro or Max, and a microphone</dd></div><div><dt>Install time</dt><dd>10 to 20 minutes</dd></div><div><dt>Speaks</dt><dd>English and Bulgarian</dd></div></dl>
+    <ul class="gallery" aria-label="Screenshots" tabindex="0">
+      <li><button type="button" aria-label="Enlarge: The desktop app, showing each step Jarvis takes"><img src="assets/jarvis-desktop.webp" alt="The desktop app, showing each step Jarvis takes" width="1920" height="1200"></button></li>
+      <li><button type="button" aria-label="Enlarge: Voice mode with a 3D head that talks back"><img src="assets/jarvis-humanoid.webp" alt="Voice mode with a 3D head that talks back" width="640" height="1385"></button></li>
+      <li><button type="button" aria-label="Enlarge: Chatting with Jarvis from an iPhone"><img src="assets/jarvis-chat.webp" alt="Chatting with Jarvis from an iPhone" width="640" height="1385"></button></li>
+      <li><button type="button" aria-label="Enlarge: Voice mode with the orb"><img src="assets/jarvis-voice.webp" alt="Voice mode with the orb" width="640" height="1385"></button></li>
+      <li><button type="button" aria-label="Enlarge: Controlling the PC from an iPhone"><img src="assets/jarvis-control.webp" alt="Controlling the PC from an iPhone" width="640" height="1385"></button></li>
+    </ul>
+  </section>
+
+  <section class="about" aria-labelledby="h-about">
+    <div class="intro">
+      <h2 id="h-about">Say it, and Jarvis does it</h2>
+      <div><p>Say “Hey Jarvis” and ask for what you want. He does it on your PC and answers out loud. You can also message him from your iPhone, wherever you are.</p><p class="links"><a href="https://izu83.github.io/Jarvis/docs/info/">See everything he can do</a> <a href="https://github.com/Izu83/Jarvis">Source code</a></p></div>
+    </div>
+    <dl class="feats">
+      <div><dt>Runs your PC</dt><dd>“Put Spotify and Discord on my left monitor.” He opens apps, moves windows and controls music and volume.</dd></div>
+      <div><dt>Finds your files</dt><dd>“Send me the PDF I downloaded yesterday.” It lands on your phone.</dd></div>
+      <div><dt>Remembers for you</dt><dd>“Remind me in 20 minutes to take the pizza out.”</dd></div>
+      <div><dt>Sets the scene</dt><dd>Say “work mode” and every app opens in its place, on every monitor.</dd></div>
+      <div><dt>Does website jobs</dt><dd>He uses his own hidden browser, so your screen and mouse stay yours.</dd></div>
+      <div><dt>Asks before risky things</dt><dd>Deleting or shutting down waits for Face ID on your phone or Windows Hello on your PC.</dd></div>
+    </dl>
+  </section>
+
+  <section class="more" aria-labelledby="h-more">
+    <h2 id="h-more">More from Niko</h2>
+    <a class="next widgeter" href="widgeter.html"><img class="icon" src="assets/widgeter-icon.webp" alt="" width="256" height="256" loading="lazy"><span><b translate="no">Widgeter</b>32 glass widgets for your desktop</span></a>
+    <a class="next lynx" href="lynx.html"><img class="icon" src="assets/lynx-icon.svg" alt="" width="256" height="256" loading="lazy"><span><b translate="no">Lynx</b>A private messenger for two</span></a>
+  </section>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">Niko Store</p>
+  <p><span>Made by Niko</span> <a href="https://github.com/Izu83">github.com/Izu83</a></p>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <img class="icon" id="sheet-icon" src="assets/favicon.svg" alt="" width="84" height="84">
+  <h2 id="sheet-title" tabindex="-1"></h2>
+  <p id="sheet-lead"></p>
+  <ol id="sheet-steps"></ol>
+  <div class="actions">
+    <button class="btn" id="sheet-copy" type="button">Copy link</button>
+    <button class="btn" id="sheet-close" type="button">Done</button>
+    <a id="sheet-again">Download again</a>
+  </div>
+  <p id="sheet-status" role="status"></p>
+</dialog>
+
+<dialog id="viewer" aria-label="Screenshots">
+  <img id="viewer-img" alt="">
+  <div class="viewer-bar">
+    <button type="button" class="round" data-step="-1" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <p id="viewer-text" aria-live="polite"></p>
+    <button type="button" class="round" data-step="1" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button type="button" class="round" id="viewer-close" aria-label="Close screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</dialog>
+
+<script src="store.js"></script>
+</body>
+</html>
