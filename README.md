@@ -44,3 +44,7 @@ The iPhone version is installed with Sideloadly. The steps are on `lynx.html`.
 5. In `store.js`, add it to `APPS` with its install steps.
 
 The font is [Gabarito](https://github.com/naipefoundry/gabarito), under the SIL Open Font License.
+
+## Licence
+
+© 2026 Izu83. All rights reserved. See [LICENSE](LICENSE), which also lists the parts that have their own licence.
