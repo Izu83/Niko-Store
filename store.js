@@ -1,7 +1,9 @@
 "use strict";
 
 // One entry per app. With `repo`, the version, size and download links come from its latest GitHub release:
-// any .exe whose name ends in `exe`, and any .ipa. Until there is a release, the buttons say "Coming soon".
+// any .exe whose name ends in `exe`, and any .ipa. Until there is a release, the files in `hosted` are used, and
+// without those the buttons say "Coming soon". GitHub takes files up to 100 MB, so a bigger one is stored in parts
+// that are joined and checked in the browser.
 const APPS = {
   jarvis: {
     name: "Jarvis", icon: "assets/jarvis-icon.webp",
@@ -23,6 +25,14 @@ const APPS = {
   },
   lynx: {
     name: "Lynx", icon: "assets/lynx-icon.svg", repo: "Izu83/Lynx", exe: "Setup.exe", note: "Invite only",
+    hosted: {
+      exe: {
+        name: "Lynx-Setup.exe", size: 124619614,
+        sha256: "5815ab79bfce8d4de60fe763dba2d1ab08c123d8d47e5c8a72758fd33d546b0c",
+        parts: ["downloads/Lynx-Setup-1.12.2.part0.bin", "downloads/Lynx-Setup-1.12.2.part1.bin", "downloads/Lynx-Setup-1.12.2.part2.bin"],
+      },
+      ipa: { name: "Lynx-1.12.1.ipa", size: 3962964, url: "downloads/Lynx-1.12.1.ipa" },
+    },
     steps: [
       ["Open Lynx-Setup.exe", "It’s in your Downloads folder."],
       ["If Windows stops it", "Choose More info, then Run anyway. The installer isn’t signed."],
@@ -85,15 +95,69 @@ function openSheet(id, href) {
   $("sheet-again").textContent = onWindows ? "Download again" : "Download anyway";
   $("sheet-again").href = href;
   sheet.dataset.app = id;
-  sheet.showModal();
+  if (!sheet.open) sheet.showModal();
   $("sheet-title").focus();
+}
+
+// Fetches the parts of a file, joins them, makes sure nothing is missing or changed, and saves it.
+const joining = new Set();
+async function saveParts(id) {
+  if (joining.has(id)) return;
+  joining.add(id);
+  const app = APPS[id], file = app.hosted.exe;
+  const tell = (title, status) => {
+    if (sheet.dataset.app !== id) return;
+    $("sheet-title").textContent = title;
+    $("sheet-status").textContent = status;
+  };
+  try {
+    const chunks = [];
+    let got = 0, shown = -1;
+    for (const part of file.parts) {
+      const reply = await fetch(part);
+      if (!reply.ok) throw Error(reply.status);
+      const reader = reply.body.getReader();
+      for (let step; !(step = await reader.read()).done;) {
+        chunks.push(step.value);
+        got += step.value.length;
+        const percent = Math.floor(got / file.size * 100);
+        if (percent !== shown) tell(`${app.name} is downloading`, `${shown = percent}% done. Keep this page open.`);
+      }
+    }
+    const blob = new Blob(chunks, { type: "application/octet-stream" });
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer()));
+    if ([...hash].map(b => b.toString(16).padStart(2, "0")).join("") !== file.sha256) throw Error("Damaged");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = file.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    tell(`${app.name} is downloaded`, `Saved as ${file.name}.`);
+  } catch {
+    tell("The download stopped", "Check your internet connection, then press Download again.");
+    if (sheet.dataset.app === id) $("sheet-again").textContent = "Download again";
+  } finally {
+    joining.delete(id);
+  }
 }
 document.addEventListener("click", event => {
   const link = event.target.closest('[data-get="exe"]');
+  const id = link?.closest("[data-app]").dataset.app;
+  if (link && "parts" in link.dataset) {
+    event.preventDefault();
+    openSheet(id, "#" + id);
+    if (onWindows) saveParts(id);
+    return;
+  }
   // A link to a release page, not to a file, is just a link.
   if (!link || !/\.exe$/i.test(link.href)) return;
   if (!onWindows) event.preventDefault();     // an .exe is no use on a phone or a Mac
-  openSheet(link.closest("[data-app]").dataset.app, link.href);
+  openSheet(id, link.href);
+});
+$("sheet-again").addEventListener("click", event => {
+  if (!event.currentTarget.getAttribute("href").startsWith("#")) return;
+  event.preventDefault();
+  saveParts(sheet.dataset.app);
 });
 $("sheet-close").addEventListener("click", () => sheet.close());
 sheet.addEventListener("click", event => { if (event.target === sheet) sheet.close(); });
@@ -122,13 +186,16 @@ const megabytes = bytes => Math.round(bytes / 1024 / 1024) + "\u00a0MB";
 for (const [id, app] of Object.entries(APPS)) {
   const scope = `[data-app="${id}"] `;
   if (!app.repo || !document.querySelector(scope)) continue;
-  latest(app.repo).then(release => {
-    const files = {
-      exe: release?.files.find(f => f.name.endsWith(app.exe)),
-      ipa: release?.files.find(f => /\.ipa$/i.test(f.name)),
-    };
+  // A release wins over the store's own copies. If GitHub can't be asked, the copies still work.
+  latest(app.repo).catch(() => app.hosted ? null : undefined).then(release => {
+    if (release === undefined) return;        // offline or rate-limited: the links still lead to GitHub
+    const files = release ? {
+      exe: release.files.find(f => f.name.endsWith(app.exe)),
+      ipa: release.files.find(f => /\.ipa$/i.test(f.name)),
+    } : {};
     for (const link of all(scope + "[data-get]")) {
-      const file = files[link.dataset.get];
+      const file = files[link.dataset.get] ||= app.hosted?.[link.dataset.get];
+      if (file?.parts) { link.href = "#" + id; link.dataset.parts = ""; continue; }
       if (file) { link.href = file.url; continue; }
       link.removeAttribute("href");
       link.setAttribute("role", "link");
@@ -137,9 +204,9 @@ for (const [id, app] of Object.entries(APPS)) {
     }
     if (!files.exe) return;
     for (const el of all(scope + "[data-meta]")) el.textContent = `${app.note}, ${megabytes(files.exe.size)}`;
-    for (const el of all(scope + "[data-version]")) el.textContent = release.version;
     for (const el of all(scope + "[data-size]")) el.textContent = megabytes(files.exe.size);
-  }).catch(() => {});                         // offline or rate-limited: the links still lead to GitHub
+    if (release) for (const el of all(scope + "[data-version]")) el.textContent = release.version;
+  });
 }
 
 /* ---------- Screenshots ---------- */

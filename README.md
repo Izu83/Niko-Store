@@ -14,7 +14,7 @@ In this repository on GitHub, open **Settings → Pages**, choose **Deploy from 
 | --- | --- |
 | Jarvis | `docs/jarvis-setup.exe` in the [Jarvis](https://github.com/Izu83/Jarvis) repository |
 | Widgeter | The latest [Widgeter release](https://github.com/Izu83/Widgeter/releases) |
-| Lynx | The latest [Lynx release](https://github.com/Izu83/Lynx/releases) |
+| Lynx | The latest [Lynx release](https://github.com/Izu83/Lynx/releases), or the copies in `downloads/` until there is one |
 
 Versions, sizes and links for Widgeter and Lynx are read from GitHub, so a new release shows up by itself.
 
@@ -22,7 +22,7 @@ Versions, sizes and links for Widgeter and Lynx are read from GitHub, so a new r
 
 1. Open [a new release in the Lynx repository](https://github.com/Izu83/Lynx/releases/new?tag=v1.12.2&title=Lynx%201.12.2).
 2. Drop in the Windows installer (its name must end in `Setup.exe`) and the iPhone file (`.ipa`).
-3. Press **Publish release**. "Coming soon" turns into the downloads.
+3. Press **Publish release**. The store then uses the release instead of the copies in `downloads/`, and you can delete those and the `hosted` part in `store.js`.
 
 The iPhone version is installed with Sideloadly. The steps are on `lynx.html`.
 
