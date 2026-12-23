@@ -3,10 +3,11 @@
 // One entry per app. With `repo`, the version, size and download links come from its latest GitHub release:
 // any .exe whose name ends in `exe`, and any .ipa. Until there is a release, the files in `hosted` are used, and
 // without those the buttons say "Coming soon". GitHub takes files up to 100 MB, so a bigger one is stored in parts
-// that are joined and checked in the browser.
+// that are joined and checked in the browser. `version` is a file to read the version from when there are no releases.
 const APPS = {
   jarvis: {
     name: "Jarvis", icon: "assets/jarvis-icon.webp",
+    version: "https://raw.githubusercontent.com/Izu83/Jarvis/main/docs/version.json",
     steps: [
       ["Open jarvis-setup.exe", "It’s in your Downloads folder."],
       ["If Windows stops it", "Choose More info, then Run anyway. The installer isn’t signed."],
@@ -31,7 +32,7 @@ const APPS = {
         sha256: "5815ab79bfce8d4de60fe763dba2d1ab08c123d8d47e5c8a72758fd33d546b0c",
         parts: ["downloads/Lynx-Setup-1.12.2.part0.bin", "downloads/Lynx-Setup-1.12.2.part1.bin", "downloads/Lynx-Setup-1.12.2.part2.bin"],
       },
-      ipa: { name: "Lynx-1.12.1.ipa", size: 3962964, url: "downloads/Lynx-1.12.1.ipa" },
+      ipa: { name: "Lynx-1.12.1.ipa", version: "1.12.1", size: 3962964, url: "downloads/Lynx-1.12.1.ipa" },
     },
     steps: [
       ["Open Lynx-Setup.exe", "It’s in your Downloads folder."],
@@ -176,7 +177,15 @@ const megabytes = bytes => Math.round(bytes / 1024 / 1024) + "\u00a0MB";
 
 for (const [id, app] of Object.entries(APPS)) {
   const scope = `[data-app="${id}"] `;
-  if (!app.repo || !document.querySelector(scope)) continue;
+  if (!document.querySelector(scope)) continue;
+  const showVersion = (version, details = version) => {
+    for (const el of all(scope + "[data-tag]")) el.textContent = version;
+    for (const el of all(scope + "[data-version]")) el.textContent = details;
+  };
+  if (app.version) fetch(app.version).then(reply => reply.json()).then(({ version }) => {
+    if (/^[\w.-]{1,20}$/.test(version)) showVersion(version);
+  }).catch(() => {});                         // offline: the version written in the page stays
+  if (!app.repo) continue;
   // A release wins over the store's own copies. If GitHub can't be asked, the copies still work.
   latest(app.repo).catch(() => app.hosted ? null : undefined).then(release => {
     if (release === undefined) return;        // offline or rate-limited: the links still lead to GitHub
@@ -196,7 +205,9 @@ for (const [id, app] of Object.entries(APPS)) {
     if (!files.exe) return;
     for (const el of all(scope + "[data-meta]")) el.textContent = `${app.note}, ${megabytes(files.exe.size)}`;
     for (const el of all(scope + "[data-size]")) el.textContent = megabytes(files.exe.size);
-    if (release) for (const el of all(scope + "[data-version]")) el.textContent = release.version;
+    if (!release) return;
+    const older = files.ipa?.version;         // the store's own iPhone file, when the release has none
+    showVersion(release.version, older && older !== release.version ? `${release.version} on Windows, ${older} on iPhone` : release.version);
   });
 }
 
