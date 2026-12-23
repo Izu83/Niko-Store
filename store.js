@@ -29,15 +29,16 @@ const APPS = {
     name: "Lynx", icon: "assets/lynx-icon.svg", repo: "Izu83/Lynx", exe: "Setup.exe", note: "Invite only",
     hosted: {
       exe: {
-        name: "Lynx-Setup.exe", size: 124619614,
-        sha256: "5815ab79bfce8d4de60fe763dba2d1ab08c123d8d47e5c8a72758fd33d546b0c",
-        parts: ["downloads/Lynx-Setup-1.12.2.part0.bin", "downloads/Lynx-Setup-1.12.2.part1.bin", "downloads/Lynx-Setup-1.12.2.part2.bin"],
+        name: "Lynx-Setup.exe", size: 124613206,
+        sha256: "0e3c032c362059d4988817bcaf3aec0626df3a6e17d60307091b38c737628160",
+        parts: ["downloads/Lynx-Setup-1.12.2-r2.part0.bin", "downloads/Lynx-Setup-1.12.2-r2.part1.bin", "downloads/Lynx-Setup-1.12.2-r2.part2.bin"],
       },
       ipa: { name: "Lynx-1.12.1.ipa", version: "1.12.1", size: 3962964, url: "downloads/Lynx-1.12.1.ipa" },
     },
     steps: [
       ["Open Lynx-Setup.exe", "It’s in your Downloads folder."],
       ["If Windows stops it", "Choose More info, then Run anyway. The installer isn’t signed."],
+      ["Follow Setup", "It needs no administrator rights. If you already have Lynx, your account and chats stay."],
       ["Create your account", "Use your invited email and a password you won’t forget. Nobody can reset it."],
       ["Add a friend", "One of you shows a QR code and the other scans it."],
     ],

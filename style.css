@@ -238,7 +238,7 @@ footer a { display: inline-block; padding: 6px 0; }
 .round svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* what to do after pressing Get */
-dialog { --btn: var(--on); --on-btn: var(--field); width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; border: 0; border-radius: var(--r); padding: clamp(24px, 4vw, 40px); background: var(--field); color: var(--on); overscroll-behavior: contain; }
+dialog { --btn: var(--on); --on-btn: var(--field); width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; border: 0; border-radius: var(--r); padding: clamp(20px, 4vw, 32px); background: var(--field); color: var(--on); overscroll-behavior: contain; }
 dialog, dialog::backdrop { opacity: 0; transition: opacity .25s, transform .45s var(--spring), overlay .25s allow-discrete, display .25s allow-discrete; }
 dialog { transform: translateY(50px) scale(.96); }
 dialog:not([open]) { pointer-events: none; transition-timing-function: var(--out); }
@@ -254,20 +254,22 @@ dialog::backdrop { background: rgb(12 17 22 / .6); }
 .badge::after { right: -2px; bottom: 4px; width: 17px; height: 9px; border: solid var(--field); border-width: 0 0 4px 4px; rotate: -45deg; }
 .got .badge::before, .got .badge::after { scale: 1; }
 .got .badge::after { transition-delay: .12s; }
-#sheet-meter { margin: 0 0 16px; }
+#sheet-meter { margin: 0 0 12px; }
 [open] #sheet-steps li { animation: arrive .5s var(--out) .2s backwards; }
 [open] #sheet-steps li:nth-child(2) { animation-delay: .27s; }
 [open] #sheet-steps li:nth-child(3) { animation-delay: .34s; }
 [open] #sheet-steps li:nth-child(4) { animation-delay: .41s; }
-dialog .icon { width: 84px; }
-dialog h2 { font-size: clamp(32px, 5vw, 44px); margin: 22px 0 10px; }
+[open] #sheet-steps li:nth-child(5) { animation-delay: .48s; }
+.top { display: flex; align-items: center; gap: 24px; margin-bottom: 18px; }
+dialog .icon { width: 72px; }
+dialog h2 { font-size: clamp(26px, 5vw, 38px); }
 dialog h2:focus { outline: 0; }
-dialog ol { padding-left: 1.3em; margin-top: 22px; }
+dialog ol { padding-left: 1.3em; margin-top: 10px; }
 dialog ol:empty { display: none; }
-dialog li { padding: 0 0 14px 6px; }
-dialog li b { display: block; font-size: 20px; font-weight: 600; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 18px; }
-dialog #sheet-status:not(:empty) { margin-top: 14px; }
+dialog li { padding: 0 0 9px 6px; font-size: 17px; line-height: 1.35; }
+dialog li b { display: block; font-size: 19px; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 12px; }
+dialog #sheet-status:not(:empty) { margin-bottom: 8px; font-weight: 600; }
 [hidden] { display: none !important; }
 
 /* parts arrive once as they scroll in; without the script everything is simply there */

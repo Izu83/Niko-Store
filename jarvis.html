@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <script>addEventListener("pagereveal", e => { if (e.viewTransition) document.documentElement.classList.add("moved"); });</script>
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
-<link rel="stylesheet" href="style.css?v=53253018">
+<link rel="stylesheet" href="style.css?v=bbbe2d65">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -68,9 +68,12 @@
 </footer>
 
 <dialog id="sheet" aria-labelledby="sheet-title">
-  <div class="badge"><img class="icon" id="sheet-icon" src="assets/logo.svg" alt="" width="84" height="84"></div>
-  <h2 id="sheet-title" tabindex="-1"></h2>
+  <div class="top">
+    <div class="badge"><img class="icon" id="sheet-icon" src="assets/logo.svg" alt="" width="84" height="84"></div>
+    <h2 id="sheet-title" tabindex="-1"></h2>
+  </div>
   <div class="meter" id="sheet-meter" role="progressbar" aria-label="Download" hidden><i></i></div>
+  <p id="sheet-status" role="status"></p>
   <p id="sheet-lead"></p>
   <ol id="sheet-steps"></ol>
   <div class="actions">
@@ -78,7 +81,6 @@
     <button class="btn" id="sheet-close" type="button">Done</button>
     <a id="sheet-again">Download again</a>
   </div>
-  <p id="sheet-status" role="status"></p>
 </dialog>
 
 <dialog id="viewer" aria-label="Screenshots">
@@ -91,6 +93,6 @@
   </div>
 </dialog>
 
-<script src="store.js?v=bea54ce5"></script>
+<script src="store.js?v=c425dd1e"></script>
 </body>
 </html>
