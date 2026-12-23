@@ -287,7 +287,7 @@ dialog #sheet-status:not(:empty) { margin-top: 14px; }
   .title { flex-direction: column; align-items: flex-start; }
   .gallery { --h: 380px; }
   .app:not(.widgeter) .gallery li:has([width="1920"]) { order: 1; }      /* tall phone screenshots first */
-  .widgeter .gallery { --h: 220px; }
+  .widgeter .gallery { --h: 46vw; }
   .feats, .guide ol { grid-template-columns: 1fr; }
 }
 @media (max-width: 379px) { .art { display: none; } }
