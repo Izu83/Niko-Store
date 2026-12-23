@@ -16,7 +16,7 @@ In this repository on GitHub, open **Settings → Pages**, choose **Deploy from 
 | Widgeter | The latest [Widgeter release](https://github.com/Izu83/Widgeter/releases) |
 | Lynx | The latest [Lynx release](https://github.com/Izu83/Lynx/releases), or the copies in `downloads/` until there is one |
 
-Versions, sizes and links for Widgeter and Lynx are read from GitHub, so a new release shows up by itself. The version of Jarvis is read from `docs/version.json` in its repository.
+Versions, sizes and links for Widgeter and Lynx are read from GitHub, so a new release shows up by itself. The version of Jarvis is the newest one in the "what’s new" list in its `docs/index.html`.
 
 ## Release Lynx
 

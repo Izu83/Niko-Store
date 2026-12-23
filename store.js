@@ -3,11 +3,12 @@
 // One entry per app. With `repo`, the version, size and download links come from its latest GitHub release:
 // any .exe whose name ends in `exe`, and any .ipa. Until there is a release, the files in `hosted` are used, and
 // without those the buttons say "Coming soon". GitHub takes files up to 100 MB, so a bigger one is stored in parts
-// that are joined and checked in the browser. `version` is a file to read the version from when there are no releases.
+// that are joined and checked in the browser. `news` is a page whose list of
+// versions, newest first, gives the version of an app without releases.
 const APPS = {
   jarvis: {
     name: "Jarvis", icon: "assets/jarvis-icon.webp",
-    version: "https://raw.githubusercontent.com/Izu83/Jarvis/main/docs/version.json",
+    news: "https://raw.githubusercontent.com/Izu83/Jarvis/main/docs/index.html",
     steps: [
       ["Open jarvis-setup.exe", "It’s in your Downloads folder."],
       ["If Windows stops it", "Choose More info, then Run anyway. The installer isn’t signed."],
@@ -173,6 +174,24 @@ async function latest(repo) {
   kept.set(key, { at: Date.now(), release });
   return release;
 }
+// Reads a page only as far as its first { v: "2JNIv4", when: ... }.
+async function newest(page) {
+  const old = kept.get("news:" + page);
+  if (old && Date.now() - old.at < 10 * 60 * 1000) return old.version;
+  const reply = await fetch(page);
+  if (!reply.ok) return null;
+  const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();
+  let text = "";
+  for (let step; !(step = await reader.read()).done;) {
+    text += step.value;
+    const version = /\{ v: "([\w.-]{1,16})", when:/.exec(text)?.[1];
+    if (!version) continue;
+    reader.cancel().catch(() => {});
+    kept.set("news:" + page, { at: Date.now(), version });
+    return version;
+  }
+  return null;
+}
 const megabytes = bytes => Math.round(bytes / 1024 / 1024) + "\u00a0MB";
 
 for (const [id, app] of Object.entries(APPS)) {
@@ -182,9 +201,7 @@ for (const [id, app] of Object.entries(APPS)) {
     for (const el of all(scope + "[data-tag]")) el.textContent = version;
     for (const el of all(scope + "[data-version]")) el.textContent = details;
   };
-  if (app.version) fetch(app.version).then(reply => reply.json()).then(({ version }) => {
-    if (/^[\w.-]{1,20}$/.test(version)) showVersion(version);
-  }).catch(() => {});                         // offline: the version written in the page stays
+  if (app.news) newest(app.news).then(version => version && showVersion(version)).catch(() => {});                         // offline: the version written in the page stays
   if (!app.repo) continue;
   // A release wins over the store's own copies. If GitHub can't be asked, the copies still work.
   latest(app.repo).catch(() => app.hosted ? null : undefined).then(release => {
